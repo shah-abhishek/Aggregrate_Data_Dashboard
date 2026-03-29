@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* ── Subtle background orbs for HomeView ───────────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: #c7d2fe; /* indigo-200 */
+  top: -160px;
+  left: -120px;
+  animation: orbFloat1 20s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: #e0e7ff; /* indigo-100 */
+  bottom: -100px;
+  right: -100px;
+  animation: orbFloat2 26s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(30px, 40px); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(-30px, -30px); }
+}
+
+/* ── Message entrance animation ────────────────────────────────────────────── */
+.msg-enter {
+  animation: msgEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes msgEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
